@@ -1,0 +1,24 @@
+﻿@page "/clickcounter"
+@rendermode InteractiveServer
+
+<h3>Click Counter</h3>
+<div class="card p-4" style="max-width:400px">
+    <h2 class="display-4 text-center">@count</h2>
+    <p class="text-center text-muted">times clicked</p>
+
+    <button class="btn btn-primary w-100 mb-3" @onclick="Increment">
+        Click Me!
+    </button>
+
+    <label>Set Count Manually:</label>
+    <input type="number" class="form-control" @bind="count" />
+
+    <button class="btn btn-secondary w-100 mt-2" @onclick="Reset">Reset</button>
+</div>
+
+@code {
+    private int count = 0;
+
+    private void Increment() => count++;
+    private void Reset() => count = 0;
+}
